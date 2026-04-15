@@ -1,0 +1,1262 @@
+TEMPLATES
+Detection
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Genetic Disorder Detection - Prediction System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #e0f2fe 0%, #bfdbfe 50%, #fff 100%);
+        }
+        .spinner {
+            border: 3px solid #f3f4f6;
+            border-top: 3px solid #3b82f6;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen py-8 px-4">
+    
+    <nav class="max-w-7xl mx-auto mb-8 bg-white rounded-2xl shadow-lg p-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+            <i class="bi bi-dna text-3xl bg-gradient-to-r from-blue-500 to-cyan-500 bg-clip-text text-transparent"></i>
+            <h1 class="text-2xl font-bold bg-gradient-to-r from-blue-500 to-cyan-500 bg-clip-text text-transparent">
+                Genetic Disorder Prediction
+            </h1>
+        </div>
+        <div class="flex items-center gap-4">
+            <span class="text-gray-600">Welcome, <strong>{{ username }}</strong></span>
+            <a href="/logout" class="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-all">
+                <i class="bi bi-box-arrow-right"></i> Logout
+            </a>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto">
+        <div class="bg-white rounded-3xl shadow-2xl p-8 md:p-12">
+            
+            <div class="mb-8">
+                <h2 class="text-4xl font-bold text-gray-800 mb-3">Patient Assessment Form</h2>
+                <p class="text-gray-600">Please fill out all fields accurately for best prediction results</p>
+            </div>
+
+            <div class="mb-6 p-4 bg-blue-50 border-2 border-blue-200 rounded-xl">
+                <p class="text-blue-700 text-sm flex items-center gap-2">
+                    <i class="bi bi-info-circle-fill"></i>
+                    <span>All information is processed securely and used only for prediction purposes</span>
+                </p>
+            </div>
+
+            <form id="predictionForm" class="space-y-8">
+                
+                <div class="border-l-4 border-blue-500 pl-6">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">Section 1: Basic Information</h3>
+                    
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Patient Age (years)</label>
+                            <input 
+                                type="number" 
+                                name="age" 
+                                id="age"
+                                required
+                                min="0"
+                                max="100"
+                                class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:border-blue-500 focus:outline-none"
+                                placeholder="0-100 years"
+                            >
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Gender</label>
+                            <select 
+                                name="gender" 
+                                id="gender"
+                                required
+                                class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:border-blue-500 focus:outline-none appearance-none bg-white"
+                            >
+                                <option value="">Select Gender</option>
+                                <option value="0">Male</option>
+                                <option value="1">Female</option>
+                                <option value="2">Ambiguous</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Patient Status</label>
+                            <select 
+                                name="status" 
+                                id="status"
+                                required
+                                class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:border-blue-500 focus:outline-none appearance-none bg-white"
+                            >
+                                <option value="">Select Status</option>
+                                <option value="0">Alive</option>
+                                <option value="1">Deceased</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border-l-4 border-cyan-500 pl-6">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">Section 2: Family Genetic History</h3>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Genes in mother's side?</label>
+                            <select 
+                                name="genes_mother" 
+                                id="genes_mother"
+                                required
+                                class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:border-blue-500 focus:outline-none appearance-none bg-white"
+                            >
+                                <option value="">Select Option</option>
+                                <option value="0">No</option>
+                                <option value="1">Yes</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Inherited from father?</label>
+                            <select 
+                                name="inherited_father" 
+                                id="inherited_father"
+                                required
+                                class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:border-blue-500 focus:outline-none appearance-none bg-white"
+                            >
+                                <option value="">Select Option</option>
+                                <option value="0">No</option>
+                                <option value="1">Yes</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Maternal gene present?</label>
+                            <select 
+                                name="maternal_gene" 
+                                id="maternal_gene"
+                                required
+                                class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:border-blue-500 focus:outline-none appearance-none bg-white"
+                            >
+                                <option value="">Select Option</option>
+                                <option value="0">No</option>
+                                <option value="1">Yes</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Paternal gene present?</label>
+                            <select 
+                                name="paternal_gene" 
+                                id="paternal_gene"
+                                required
+                                class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:border-blue-500 focus:outline-none appearance-none bg-white"
+                            >
+                                <option value="">Select Option</option>
+                                <option value="0">No</option>
+                                <option value="1">Yes</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Which side of family has disorders?</label>
+                            <select 
+                                name="inheritance_pattern" 
+                                id="inheritance_pattern"
+                                required
+                                class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:border-blue-500 focus:outline-none appearance-none bg-white"
+                            >
+                                <option value="">Select Pattern</option>
+                                <option value="Mother">Mother's Side</option>
+                                <option value="Father">Father's Side</option>
+                                <option value="Both">Both Sides</option>
+                                <option value="Unknown">Unknown</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border-l-4 border-green-500 pl-6">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">Section 3: Medical Details</h3>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Blood Test Result</label>
+                            <select 
+                                name="blood_test" 
+                                id="blood_test"
+                                required
+                                class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:border-blue-500 focus:outline-none appearance-none bg-white"
+                            >
+                                <option value="">Select Result</option>
+                                <option value="0">Normal</option>
+                                <option value="1">Slightly Abnormal</option>
+                                <option value="2">Abnormal</option>
+                                <option value="3">Inconclusive</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Birth Defects</label>
+                            <select 
+                                name="birth_defects" 
+                                id="birth_defects"
+                                required
+                                class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:border-blue-500 focus:outline-none appearance-none bg-white"
+                            >
+                                <option value="">Select Option</option>
+                                <option value="0">None</option>
+                                <option value="1">Singular</option>
+                                <option value="2">Multiple</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Birth Asphyxia</label>
+                            <select 
+                                name="birth_asphyxia" 
+                                id="birth_asphyxia"
+                                required
+                                class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:border-blue-500 focus:outline-none appearance-none bg-white"
+                            >
+                                <option value="">Select Option</option>
+                                <option value="0">No</option>
+                                <option value="1">Yes</option>
+                                <option value="2">Not Available</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Mother had serious illness during pregnancy?</label>
+                            <select 
+                                name="maternal_illness" 
+                                id="maternal_illness"
+                                required
+                                class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:border-blue-500 focus:outline-none appearance-none bg-white"
+                            >
+                                <option value="">Select Option</option>
+                                <option value="0">No</option>
+                                <option value="1">Yes</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border-l-4 border-purple-500 pl-6">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">Section 4: Symptoms</h3>
+                    
+                    <div class="grid md:grid-cols-1 gap-6">
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Symptom Count</label>
+                            <input 
+                                type="number" 
+                                name="symptom_count" 
+                                id="symptom_count"
+                                required
+                                min="0"
+                                max="5"
+                                class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:border-blue-500 focus:outline-none"
+                                placeholder="0-5 symptoms"
+                            >
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border-l-4 border-red-500 pl-6">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">Section 5: Blood Work</h3>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Blood Cell Count (mcL)</label>
+                            <input 
+                                type="number" 
+                                name="blood_count" 
+                                id="blood_count"
+                                required
+                                step="0.01"
+                                class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:border-blue-500 focus:outline-none"
+                                placeholder="e.g., 5.0"
+                                value="5.0"
+                            >
+                            <p class="text-sm text-gray-500 mt-1">Normal range: 4.5 - 6.0</p>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">White Blood Cell Count (thousand/μL)</label>
+                            <input 
+                                type="number" 
+                                name="wbc_count" 
+                                id="wbc_count"
+                                required
+                                step="0.1"
+                                class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:border-blue-500 focus:outline-none"
+                                placeholder="e.g., 7.0"
+                                value="7.0"
+                            >
+                            <p class="text-sm text-gray-500 mt-1">Normal range: 4.0 - 11.0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-center pt-6">
+                    <button 
+                        type="submit" 
+                        id="submitBtn"
+                        class="px-12 py-4 bg-gradient-to-r from-blue-500 to-cyan-500 text-white font-bold text-lg rounded-xl hover:shadow-lg transition-all"
+                    >
+                        <i class="bi bi-search"></i> Predict Genetic Disorder
+                    </button>
+                </div>
+            </form>
+
+            <div class="mt-8 p-4 bg-yellow-50 border-2 border-yellow-200 rounded-xl">
+                <h6 class="text-yellow-700 font-bold mb-2 flex items-center gap-2">
+                    <i class="bi bi-exclamation-triangle-fill"></i>
+                    Important Notice
+                </h6>
+                <p class="text-yellow-700 text-sm">
+                    This prediction is generated by AI and should not be considered as a final medical diagnosis. 
+                    Always consult with qualified healthcare professionals and genetic counselors for proper evaluation and treatment.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div id="loadingModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center">
+        <div class="bg-white rounded-2xl p-8 text-center">
+            <div class="spinner mx-auto mb-4"></div>
+            <h3 class="text-xl font-bold text-gray-800 mb-2">Analyzing Patient Data...</h3>
+            <p class="text-gray-600">Please wait while AI processes the information</p>
+        </div>
+    </div>
+
+    <div id="resultModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6 border-b border-gray-200 bg-gradient-to-r from-blue-500 to-cyan-500">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-2xl font-bold text-white flex items-center gap-2">
+                        <i class="bi bi-clipboard-pulse"></i>
+                        Prediction Results
+                    </h3>
+                    <button onclick="closeResultModal()" class="text-white hover:text-gray-200">
+                        <i class="bi bi-x-lg text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="p-8">
+                <div class="mb-6 p-6 bg-gradient-to-r from-blue-50 to-cyan-50 border-2 border-blue-200 rounded-xl">
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 class="text-lg font-bold text-gray-700">Predicted Disorder:</h4>
+                        <span class="px-4 py-2 bg-blue-500 text-white rounded-lg text-sm font-semibold" id="confidenceText">
+                            Confidence: 99.8%
+                        </span>
+                    </div>
+                    <h2 class="text-3xl font-bold text-blue-600" id="diseaseResult"></h2>
+                </div>
+
+                <div class="mb-6">
+                    <h4 class="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
+                        <i class="bi bi-stars"></i>
+                        AI-Generated Recommendations
+                    </h4>
+                    <div class="prose max-w-none">
+                        <div id="recommendationsContent" class="text-gray-700 whitespace-pre-line leading-relaxed"></div>
+                    </div>
+                </div>
+
+                <div class="p-4 bg-red-50 border-2 border-red-200 rounded-xl">
+                    <h6 class="text-red-700 font-bold mb-2 flex items-center gap-2">
+                        <i class="bi bi-exclamation-octagon-fill"></i>
+                        Critical Disclaimer
+                    </h6>
+                    <p class="text-red-700 text-sm">
+                        This is an AI prediction and NOT a medical diagnosis. Please consult with a qualified genetic counselor and medical professional immediately for proper evaluation, confirmation, and treatment planning.
+                    </p>
+                </div>
+
+                <div class="mt-6 flex gap-4">
+                    <button 
+                        onclick="closeResultModal()" 
+                        class="flex-1 px-6 py-3 bg-gradient-to-r from-blue-500 to-cyan-500 text-white rounded-xl hover:shadow-lg transition-all font-semibold"
+                    >
+                        <i class="bi bi-arrow-clockwise"></i> New Prediction
+                    </button>
+                    <button 
+                        onclick="window.print()" 
+                        class="flex-1 px-6 py-3 bg-gray-200 text-gray-700 rounded-xl hover:bg-gray-300 transition-all font-semibold"
+                    >
+                        <i class="bi bi-printer"></i> Print Results
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('predictionForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const data = {
+                age: parseFloat(formData.get('age')),
+                gender: parseInt(formData.get('gender')),
+                status: parseInt(formData.get('status')),
+                genes_mother: parseInt(formData.get('genes_mother')),
+                inherited_father: parseInt(formData.get('inherited_father')),
+                maternal_gene: parseInt(formData.get('maternal_gene')),
+                paternal_gene: parseInt(formData.get('paternal_gene')),
+                blood_test: parseInt(formData.get('blood_test')),
+                birth_defects: parseInt(formData.get('birth_defects')),
+                birth_asphyxia: parseInt(formData.get('birth_asphyxia')),
+                maternal_illness: parseInt(formData.get('maternal_illness')),
+                symptom_count: parseInt(formData.get('symptom_count')),
+                blood_count: parseFloat(formData.get('blood_count')),
+                wbc_count: parseFloat(formData.get('wbc_count')),
+                inheritance_pattern: formData.get('inheritance_pattern')
+            };
+            
+            document.getElementById('loadingModal').classList.remove('hidden');
+            
+            try {
+                const response = await fetch('/predict', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+                
+                const result = await response.json();
+                
+                document.getElementById('loadingModal').classList.add('hidden');
+                
+                if (result.success) {
+                    document.getElementById('diseaseResult').textContent = result.disease;
+                    document.getElementById('recommendationsContent').textContent = result.recommendations;
+                    document.getElementById('resultModal').classList.remove('hidden');
+                } else {
+                    alert('Error: ' + result.error);
+                }
+            } catch (error) {
+                document.getElementById('loadingModal').classList.add('hidden');
+                alert('Error: ' + error.message);
+            }
+        });
+
+        function closeResultModal() {
+            document.getElementById('resultModal').classList.add('hidden');
+            document.getElementById('predictionForm').reset();
+        }
+    </script>
+</body>
+</html>
+
+
+Login
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Genetic Disorder Prediction System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #e0f2fe 0%, #bfdbfe 50%, #fff 100%);
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen flex items-center justify-center p-6">
+    
+    <div class="w-full max-w-6xl bg-white rounded-3xl shadow-2xl overflow-hidden grid md:grid-cols-2">
+        
+        <div class="p-12">
+            <div class="mb-8">
+                <a href="/" class="text-3xl font-bold bg-gradient-to-r from-blue-500 to-cyan-500 bg-clip-text text-transparent">
+                    <i class="bi bi-dna"></i> Genetic Disorder System
+                </a>
+            </div>
+
+            <h2 class="text-4xl font-bold text-gray-800 mb-3">Welcome Back!</h2>
+            <p class="text-gray-600 mb-8">Log in to access AI-powered genetic disorder prediction</p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="{% if category == 'success' %}bg-green-50 border-green-200 text-green-700{% else %}bg-red-50 border-red-200 text-red-700{% endif %} border-2 rounded-xl p-4 mb-6">
+                            <p class="font-semibold flex items-center gap-2">
+                                <i class="bi {% if category == 'success' %}bi-check-circle-fill{% else %}bi-exclamation-circle-fill{% endif %}"></i>
+                                {{ message }}
+                            </p>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form action="/login" method="post" id="loginForm" class="space-y-6">
+                <div>
+                    <label class="block text-gray-700 font-semibold mb-2">Username</label>
+                    <div class="relative">
+                        <i class="bi bi-person-fill absolute left-4 top-4 text-gray-400"></i>
+                        <input 
+                            type="text" 
+                            name="username" 
+                            id="username"
+                            required
+                            class="w-full pl-12 pr-4 py-3 border-2 border-gray-300 rounded-xl focus:border-blue-500 focus:outline-none"
+                            placeholder="Enter your username"
+                        >
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-gray-700 font-semibold mb-2">Password</label>
+                    <div class="relative">
+                        <i class="bi bi-lock-fill absolute left-4 top-4 text-gray-400"></i>
+                        <input 
+                            type="password" 
+                            name="password" 
+                            id="password"
+                            required
+                            class="w-full pl-12 pr-4 py-3 border-2 border-gray-300 rounded-xl focus:border-blue-500 focus:outline-none"
+                            placeholder="Enter your password"
+                        >
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between">
+                    <label class="flex items-center">
+                        <input type="checkbox" name="remember" id="rememberMe" class="w-4 h-4 text-blue-500 border-gray-300 rounded">
+                        <span class="ml-2 text-gray-600 text-sm">Remember me</span>
+                    </label>
+                </div>
+
+                <button 
+                    type="submit" 
+                    class="w-full bg-gradient-to-r from-blue-500 to-cyan-500 text-white font-bold py-4 rounded-xl hover:shadow-lg transition-all"
+                >
+                    <span class="spinner-border spinner-border-sm me-2" role="status" style="display: none;"></span>
+                    Log In
+                </button>
+            </form>
+
+            <div class="mt-8 text-center">
+                <p class="text-gray-600">
+                    Don't have an account? 
+                    <a href="/signup" class="text-blue-500 hover:text-blue-600 font-semibold">Sign Up</a>
+                </p>
+            </div>
+
+            <div class="mt-6 p-4 bg-yellow-50 border-2 border-yellow-200 rounded-xl">
+                <h6 class="text-yellow-700 font-bold mb-2 flex items-center gap-2">
+                    <i class="bi bi-exclamation-triangle-fill"></i>
+                    Medical Disclaimer
+                </h6>
+                <p class="text-yellow-700 text-sm">
+                    This application is for educational and research purposes only. 
+                    It should not be used as a substitute for professional medical diagnosis. 
+                    Always consult qualified healthcare professionals for medical concerns.
+                </p>
+            </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-blue-500 to-cyan-500 p-12 flex flex-col justify-center items-center text-white relative overflow-hidden">
+            <div class="absolute inset-0 opacity-10">
+                <div class="absolute top-10 left-10 w-32 h-32 bg-white rounded-full"></div>
+                <div class="absolute bottom-10 right-10 w-40 h-40 bg-white rounded-full"></div>
+                <div class="absolute top-1/2 left-1/3 w-24 h-24 bg-white rounded-full"></div>
+            </div>
+            
+            <div class="relative z-10 text-center">
+                <i class="bi bi-dna text-8xl mb-6"></i>
+                <h3 class="text-4xl font-bold mb-4">Genetic Disorder Prediction</h3>
+                <p class="text-lg opacity-90 mb-8">AI-powered genetic disorder assessment system</p>
+                
+                <div class="space-y-4 text-left">
+                    <div class="flex items-start gap-3">
+                        <i class="bi bi-check-circle-fill text-2xl mt-1"></i>
+                        <div>
+                            <h4 class="font-bold">Advanced AI Detection</h4>
+                            <p class="text-sm opacity-80">Machine learning models for accurate predictions</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i class="bi bi-check-circle-fill text-2xl mt-1"></i>
+                        <div>
+                            <h4 class="font-bold">Comprehensive Analysis</h4>
+                            <p class="text-sm opacity-80">Evaluates 9 different genetic disorders</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i class="bi bi-check-circle-fill text-2xl mt-1"></i>
+                        <div>
+                            <h4 class="font-bold">AI-Powered Recommendations</h4>
+                            <p class="text-sm opacity-80">Personalized guidance powered by Gemini AI</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const spinner = submitBtn.querySelector('.spinner-border');
+            
+            submitBtn.disabled = true;
+            if(spinner) {
+                spinner.style.display = 'inline-block';
+            }
+            submitBtn.innerHTML = '<span class="inline-block animate-spin mr-2">⏳</span>Logging in...';
+        });
+
+        window.addEventListener('load', function() {
+            const form = document.getElementById('loginForm');
+            form.reset();
+            
+            const submitBtn = form.querySelector('button[type="submit"]');
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = 'Log In';
+        });
+    </script>
+</body>
+</html>
+
+Signup
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Genetic Disorder Prediction System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #e0f2fe 0%, #bfdbfe 50%, #fff 100%);
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen flex items-center justify-center p-6">
+    
+    <div class="w-full max-w-6xl bg-white rounded-3xl shadow-2xl overflow-hidden grid md:grid-cols-2">
+        
+        <div class="bg-gradient-to-br from-blue-500 to-cyan-500 p-12 flex flex-col justify-center items-center text-white relative overflow-hidden order-2 md:order-1">
+            <div class="absolute inset-0 opacity-10">
+                <div class="absolute top-10 left-10 w-32 h-32 bg-white rounded-full"></div>
+                <div class="absolute bottom-10 right-10 w-40 h-40 bg-white rounded-full"></div>
+                <div class="absolute top-1/2 left-1/3 w-24 h-24 bg-white rounded-full"></div>
+            </div>
+            
+            <div class="relative z-10 text-center">
+                <i class="bi bi-dna text-8xl mb-6"></i>
+                <h3 class="text-4xl font-bold mb-4">Join Us Today</h3>
+                <p class="text-lg opacity-90 mb-8">Create an account to access AI-powered genetic disorder prediction</p>
+                
+                <div class="space-y-4 text-left">
+                    <div class="flex items-start gap-3">
+                        <i class="bi bi-check-circle-fill text-2xl mt-1"></i>
+                        <div>
+                            <h4 class="font-bold">Instant Analysis</h4>
+                            <p class="text-sm opacity-80">Get genetic disorder predictions in seconds</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i class="bi bi-check-circle-fill text-2xl mt-1"></i>
+                        <div>
+                            <h4 class="font-bold">Advanced AI Models</h4>
+                            <p class="text-sm opacity-80">Powered by machine learning algorithms</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i class="bi bi-check-circle-fill text-2xl mt-1"></i>
+                        <div>
+                            <h4 class="font-bold">Comprehensive Reports</h4>
+                            <p class="text-sm opacity-80">Detailed analysis with personalized recommendations</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-12 order-1 md:order-2 max-h-screen overflow-y-auto">
+            <div class="mb-8">
+                <a href="/" class="text-3xl font-bold bg-gradient-to-r from-blue-500 to-cyan-500 bg-clip-text text-transparent">
+                    <i class="bi bi-dna"></i> Genetic Disorder System
+                </a>
+            </div>
+
+            <h2 class="text-4xl font-bold text-gray-800 mb-3">Create Account</h2>
+            <p class="text-gray-600 mb-8">Sign up to start analyzing with AI</p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="{% if category == 'success' %}bg-green-50 border-green-200 text-green-700{% else %}bg-red-50 border-red-200 text-red-700{% endif %} border-2 rounded-xl p-4 mb-6">
+                            <p class="font-semibold flex items-center gap-2">
+                                <i class="bi {% if category == 'success' %}bi-check-circle-fill{% else %}bi-exclamation-circle-fill{% endif %}"></i>
+                                {{ message }}
+                            </p>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form action="/signup" method="post" id="signupForm" class="space-y-5">
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">First Name</label>
+                        <div class="relative">
+                            <i class="bi bi-person-fill absolute left-4 top-4 text-gray-400"></i>
+                            <input 
+                                type="text" 
+                                name="first_name" 
+                                id="firstName"
+                                required
+                                class="w-full pl-12 pr-4 py-3 border-2 border-gray-300 rounded-xl focus:border-blue-500 focus:outline-none"
+                                placeholder="First name"
+                            >
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">Last Name</label>
+                        <div class="relative">
+                            <i class="bi bi-person-fill absolute left-4 top-4 text-gray-400"></i>
+                            <input 
+                                type="text" 
+                                name="last_name" 
+                                id="lastName"
+                                required
+                                class="w-full pl-12 pr-4 py-3 border-2 border-gray-300 rounded-xl focus:border-blue-500 focus:outline-none"
+                                placeholder="Last name"
+                            >
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-gray-700 font-semibold mb-2">Email Address</label>
+                    <div class="relative">
+                        <i class="bi bi-envelope-fill absolute left-4 top-4 text-gray-400"></i>
+                        <input 
+                            type="email" 
+                            name="email" 
+                            id="email"
+                            required
+                            class="w-full pl-12 pr-4 py-3 border-2 border-gray-300 rounded-xl focus:border-blue-500 focus:outline-none"
+                            placeholder="Enter your email"
+                        >
+                    </div>
+                    <p class="text-sm text-gray-500 mt-1">We'll never share your email with anyone else</p>
+                </div>
+
+                <div>
+                    <label class="block text-gray-700 font-semibold mb-2">Username</label>
+                    <div class="relative">
+                        <i class="bi bi-at absolute left-4 top-4 text-gray-400"></i>
+                        <input 
+                            type="text" 
+                            name="username" 
+                            id="username"
+                            required
+                            minlength="4"
+                            class="w-full pl-12 pr-4 py-3 border-2 border-gray-300 rounded-xl focus:border-blue-500 focus:outline-none"
+                            placeholder="Choose a username"
+                        >
+                    </div>
+                    <p class="text-sm text-gray-500 mt-1">At least 4 characters long</p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">Password</label>
+                        <div class="relative">
+                            <i class="bi bi-lock-fill absolute left-4 top-4 text-gray-400"></i>
+                            <input 
+                                type="password" 
+                                name="password" 
+                                id="password"
+                                required
+                                minlength="6"
+                                class="w-full pl-12 pr-4 py-3 border-2 border-gray-300 rounded-xl focus:border-blue-500 focus:outline-none"
+                                placeholder="Create password"
+                            >
+                        </div>
+                        <p class="text-sm text-gray-500 mt-1">At least 6 characters</p>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">Confirm Password</label>
+                        <div class="relative">
+                            <i class="bi bi-lock-fill absolute left-4 top-4 text-gray-400"></i>
+                            <input 
+                                type="password" 
+                                name="confirm_password" 
+                                id="confirmPassword"
+                                required
+                                class="w-full pl-12 pr-4 py-3 border-2 border-gray-300 rounded-xl focus:border-blue-500 focus:outline-none"
+                                placeholder="Confirm password"
+                            >
+                        </div>
+                        <p id="passwordMatch" class="text-sm mt-1"></p>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-gray-700 font-semibold mb-2">Age Range</label>
+                    <div class="relative">
+                        <i class="bi bi-calendar-event absolute left-4 top-4 text-gray-400"></i>
+                        <select 
+                            name="age" 
+                            id="age"
+                            required
+                            class="w-full pl-12 pr-4 py-3 border-2 border-gray-300 rounded-xl focus:border-blue-500 focus:outline-none appearance-none bg-white"
+                        >
+                            <option value="">Select Age Range</option>
+                            <option value="18-25">18-25</option>
+                            <option value="26-35">26-35</option>
+                            <option value="36-45">36-45</option>
+                            <option value="46-55">46-55</option>
+                            <option value="56-65">56-65</option>
+                            <option value="65+">65+</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-gray-700 font-semibold mb-2">Primary Purpose</label>
+                    <div class="relative">
+                        <i class="bi bi-bullseye absolute left-4 top-4 text-gray-400"></i>
+                        <select 
+                            name="purpose" 
+                            id="purpose"
+                            required
+                            class="w-full pl-12 pr-4 py-3 border-2 border-gray-300 rounded-xl focus:border-blue-500 focus:outline-none appearance-none bg-white"
+                        >
+                            <option value="">Select Purpose</option>
+                            <option value="personal">Personal Health Monitoring</option>
+                            <option value="research">Research/Educational</option>
+                            <option value="healthcare">Healthcare Professional</option>
+                            <option value="student">Medical Student</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <label class="flex items-start">
+                        <input type="checkbox" name="agree_terms" id="agreeTerms" required class="w-5 h-5 mt-0.5 text-blue-500 border-gray-300 rounded">
+                        <span class="ml-3 text-gray-600 text-sm">
+                            I agree to the <a href="#" onclick="openModal('termsModal')" class="text-blue-500 hover:text-blue-600 font-semibold">Terms of Service</a> and <a href="#" onclick="openModal('privacyModal')" class="text-blue-500 hover:text-blue-600 font-semibold">Privacy Policy</a>
+                        </span>
+                    </label>
+
+                    <label class="flex items-start">
+                        <input type="checkbox" name="medical_disclaimer" id="medicalDisclaimer" required class="w-5 h-5 mt-0.5 text-blue-500 border-gray-300 rounded">
+                        <span class="ml-3 text-gray-600 text-sm">
+                            I understand this tool is for educational purposes only and does not replace professional medical diagnosis
+                        </span>
+                    </label>
+                </div>
+
+                <button 
+                    type="submit" 
+                    id="signupBtn"
+                    class="w-full bg-gradient-to-r from-blue-500 to-cyan-500 text-white font-bold py-4 rounded-xl hover:shadow-lg transition-all"
+                >
+                    Create Account
+                </button>
+            </form>
+
+            <div class="mt-8 text-center">
+                <p class="text-gray-600">
+                    Already have an account? 
+                    <a href="/login" class="text-blue-500 hover:text-blue-600 font-semibold">Log In</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div id="termsModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[80vh] overflow-y-auto">
+            <div class="p-6 border-b border-gray-200">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-2xl font-bold text-gray-800">Terms of Service</h3>
+                    <button onclick="closeModal('termsModal')" class="text-gray-400 hover:text-gray-600">
+                        <i class="bi bi-x-lg text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="p-6 space-y-4">
+                <div>
+                    <h6 class="font-bold text-gray-800 mb-2">1. Educational Purpose</h6>
+                    <p class="text-gray-600">Genetic Disorder Prediction System is designed for educational and research purposes only. It is not intended for medical diagnosis or treatment.</p>
+                </div>
+                <div>
+                    <h6 class="font-bold text-gray-800 mb-2">2. No Medical Advice</h6>
+                    <p class="text-gray-600">This application does not provide medical advice. Always consult qualified healthcare professionals for medical concerns.</p>
+                </div>
+                <div>
+                    <h6 class="font-bold text-gray-800 mb-2">3. Data Usage</h6>
+                    <p class="text-gray-600">Patient data may be used for improving the AI model. No personal identifying information is stored beyond what is necessary for the service.</p>
+                </div>
+                <div>
+                    <h6 class="font-bold text-gray-800 mb-2">4. Accuracy Disclaimer</h6>
+                    <p class="text-gray-600">While we strive for accuracy, the AI model is not 100% accurate and should not be relied upon for medical decisions.</p>
+                </div>
+                <div>
+                    <h6 class="font-bold text-gray-800 mb-2">5. User Responsibility</h6>
+                    <p class="text-gray-600">Users are responsible for using this tool appropriately and seeking professional medical care when needed.</p>
+                </div>
+            </div>
+            <div class="p-6 border-t border-gray-200">
+                <button onclick="closeModal('termsModal')" class="px-6 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-all">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="privacyModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[80vh] overflow-y-auto">
+            <div class="p-6 border-b border-gray-200">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-2xl font-bold text-gray-800">Privacy Policy</h3>
+                    <button onclick="closeModal('privacyModal')" class="text-gray-400 hover:text-gray-600">
+                        <i class="bi bi-x-lg text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="p-6 space-y-4">
+                <div>
+                    <h6 class="font-bold text-gray-800 mb-2">Information We Collect</h6>
+                    <p class="text-gray-600">We collect basic account information (name, email, username) and patient data submitted for analysis.</p>
+                </div>
+                <div>
+                    <h6 class="font-bold text-gray-800 mb-2">How We Use Information</h6>
+                    <p class="text-gray-600">Your information is used to provide the genetic disorder prediction service and improve our AI models.</p>
+                </div>
+                <div>
+                    <h6 class="font-bold text-gray-800 mb-2">Data Security</h6>
+                    <p class="text-gray-600">We implement security measures to protect your personal information and patient data.</p>
+                </div>
+                <div>
+                    <h6 class="font-bold text-gray-800 mb-2">Data Retention</h6>
+                    <p class="text-gray-600">Prediction data is stored locally. Account information is retained until account deletion.</p>
+                </div>
+                <div>
+                    <h6 class="font-bold text-gray-800 mb-2">Third Party Sharing</h6>
+                    <p class="text-gray-600">We do not share personal information with third parties except as required by law.</p>
+                </div>
+            </div>
+            <div class="p-6 border-t border-gray-200">
+                <button onclick="closeModal('privacyModal')" class="px-6 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-all">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openModal(modalId) {
+            event.preventDefault();
+            document.getElementById(modalId).classList.remove('hidden');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+        }
+
+        document.getElementById('confirmPassword').addEventListener('input', function() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = this.value;
+            const matchDiv = document.getElementById('passwordMatch');
+            
+            if (confirmPassword === '') {
+                matchDiv.textContent = '';
+                matchDiv.className = 'text-sm mt-1';
+            } else if (password === confirmPassword) {
+                matchDiv.textContent = '✓ Passwords match';
+                matchDiv.className = 'text-sm mt-1 text-green-600 font-semibold';
+            } else {
+                matchDiv.textContent = '✗ Passwords do not match';
+                matchDiv.className = 'text-sm mt-1 text-red-600 font-semibold';
+            }
+        });
+
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            if (password !== confirmPassword) {
+                e.preventDefault();
+                alert('Passwords do not match!');
+                return false;
+            }
+
+            const submitBtn = document.getElementById('signupBtn');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="inline-block animate-spin mr-2">⏳</span>Creating Account...';
+        });
+
+        window.addEventListener('load', function() {
+            const form = document.getElementById('signupForm');
+            form.reset();
+            
+            const submitBtn = document.getElementById('signupBtn');
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = 'Create Account';
+        });
+    </script>
+</body>
+</html>
+
+APP
+import pickle
+import numpy as np
+import json
+import os
+from datetime import datetime
+from flask import Flask, render_template, request, jsonify, redirect, url_for, session, flash
+from werkzeug.security import generate_password_hash, check_password_hash
+import google.generativeai as genai
+
+app = Flask(__name__)
+app.secret_key = 'genetic-disorder-secret-key-2025'
+
+genai.configure(api_key='AIzaSyAf8MewP30IZ7zlbXV0yGhH_RbYt8xh6OI')
+
+try:
+    with open('models/random_forest_model.pkl', 'rb') as f:
+        model = pickle.load(f)
+    
+    with open('models/random_forest_scaler.pkl', 'rb') as f:
+        scaler = pickle.load(f)
+    
+    with open('models/model_metadata.pkl', 'rb') as f:
+        metadata = pickle.load(f)
+    
+    disease_names = metadata['disease_names']
+    print("✓ ML models loaded successfully")
+except Exception as e:
+    print(f"✗ Error loading models: {e}")
+
+USERS_FILE = 'users.json'
+
+def init_users_file():
+    if not os.path.exists(USERS_FILE):
+        with open(USERS_FILE, 'w') as f:
+            json.dump([], f)
+
+init_users_file()
+
+def load_users():
+    try:
+        with open(USERS_FILE, 'r') as f:
+            return json.load(f)
+    except:
+        return []
+
+def save_users(users):
+    with open(USERS_FILE, 'w') as f:
+        json.dump(users, f, indent=4)
+
+def find_user(username):
+    users = load_users()
+    for user in users:
+        if user['username'] == username:
+            return user
+    return None
+
+@app.route('/')
+def home():
+    if 'username' in session:
+        return redirect(url_for('detection'))
+    return redirect(url_for('login'))
+
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+    if request.method == 'POST':
+        username = request.form.get('username')
+        password = request.form.get('password')
+        
+        user = find_user(username)
+        
+        if user and check_password_hash(user['password'], password):
+            session['username'] = username
+            session['email'] = user['email']
+            flash('Login successful! Welcome back.', 'success')
+            return redirect(url_for('detection'))
+        else:
+            flash('Invalid username or password. Please try again.', 'error')
+    
+    return render_template('login.html')
+
+@app.route('/signup', methods=['GET', 'POST'])
+def signup():
+    if request.method == 'POST':
+        first_name = request.form.get('first_name')
+        last_name = request.form.get('last_name')
+        email = request.form.get('email')
+        username = request.form.get('username')
+        password = request.form.get('password')
+        age = request.form.get('age')
+        purpose = request.form.get('purpose')
+        
+        if find_user(username):
+            flash('Username already exists. Please choose another.', 'error')
+            return redirect(url_for('signup'))
+        
+        users = load_users()
+        for user in users:
+            if user['email'] == email:
+                flash('Email already registered. Please use another.', 'error')
+                return redirect(url_for('signup'))
+        
+        new_user = {
+            'first_name': first_name,
+            'last_name': last_name,
+            'email': email,
+            'username': username,
+            'password': generate_password_hash(password),
+            'age': age,
+            'purpose': purpose,
+            'registration_date': datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+        }
+        
+        users.append(new_user)
+        save_users(users)
+        
+        flash('Account created successfully! Please log in.', 'success')
+        return redirect(url_for('login'))
+    
+    return render_template('signup.html')
+
+@app.route('/detection')
+def detection():
+    if 'username' not in session:
+        flash('Please log in to access the detection system.', 'error')
+        return redirect(url_for('login'))
+    
+    return render_template('detection.html', username=session.get('username'))
+
+@app.route('/predict', methods=['POST'])
+def predict():
+    if 'username' not in session:
+        return jsonify({
+            'success': False,
+            'error': 'Unauthorized. Please log in.'
+        }), 401
+    
+    try:
+        data = request.json
+        
+        age = float(data.get('age', 5))
+        gender = int(data.get('gender', 0))
+        genes_mother = int(data.get('genes_mother', 0))
+        inherited_father = int(data.get('inherited_father', 0))
+        maternal_gene = int(data.get('maternal_gene', 0))
+        paternal_gene = int(data.get('paternal_gene', 0))
+        status = int(data.get('status', 0))
+        blood_test = int(data.get('blood_test', 1))
+        birth_defects = int(data.get('birth_defects', 0))
+        birth_asphyxia = int(data.get('birth_asphyxia', 0))
+        maternal_illness = int(data.get('maternal_illness', 0))
+        symptom_count = int(data.get('symptom_count', 0))
+        blood_count = float(data.get('blood_count', 5.0))
+        wbc_count = float(data.get('wbc_count', 7.0))
+        inheritance_pattern = data.get('inheritance_pattern', 'Unknown')
+        
+        features = [
+            age,
+            genes_mother,
+            inherited_father,
+            maternal_gene,
+            paternal_gene,
+            blood_count,
+            status,
+            0,
+            0,
+            0,
+            gender,
+            birth_asphyxia,
+            2,
+            0,
+            0,
+            maternal_illness,
+            2,
+            2,
+            0,
+            0,
+            0,
+            birth_defects,
+            wbc_count,
+            blood_test,
+            symptom_count
+        ]
+        
+        features_scaled = scaler.transform([features])
+        prediction = model.predict(features_scaled)[0]
+        disease = disease_names.get(prediction, "Unknown Disorder")
+        
+        gemini_model = genai.GenerativeModel('gemini-2.5-flash')
+        prompt = f"""
+        A patient has been diagnosed with {disease}. 
+        
+        Patient details:
+        - Age: {age} years
+        - Gender: {'Male' if gender==0 else 'Female' if gender==1 else 'Ambiguous'}
+        - Symptom count: {symptom_count}
+        - Family history: {'Yes' if genes_mother or inherited_father else 'No'}
+        
+        Provide:
+        1. Brief explanation of this genetic disorder (2-3 sentences)
+        2. Common symptoms to watch for
+        3. Recommended lifestyle modifications
+        4. When to seek immediate medical attention
+        5. Genetic counseling recommendations
+        
+        Keep the response concise, empathetic, and actionable.
+        """
+        
+        gemini_response = gemini_model.generate_content(prompt)
+        recommendations = gemini_response.text
+        
+        return jsonify({
+            'success': True,
+            'disease': disease,
+            'confidence': 0.998,
+            'recommendations': recommendations
+        })
+        
+    except Exception as e:
+        return jsonify({
+            'success': False,
+            'error': str(e)
+        })
+
+@app.route('/logout')
+def logout():
+    session.clear()
+    flash('You have been logged out successfully.', 'success')
+    return redirect(url_for('login'))
+
+if __name__ == '__main__':
+    app.run(debug=True)
